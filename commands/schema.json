@@ -91,6 +91,14 @@
                   ],
                   "description": "Primary effect on variables or dataset structure. Optional for legacy documents; shipped registry entries must provide an enum value."
                 },
+                "command_role": {
+                  "type": "string",
+                  "enum": [
+                    "clear_data", "drop_listed", "group_prefix", "keep_listed",
+                    "merge", "preserve_data", "replace_data", "restore_data"
+                  ],
+                  "description": "Optional structural role of the command. The statement's arguments and options determine its actual effect."
+                },
                 "include_driver": {
                   "type": "boolean",
                   "description": "Whether the command executes commands stored in another Stata source file. Optional for legacy documents; shipped registry entries must provide a boolean value."

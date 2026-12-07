@@ -168,7 +168,9 @@ class TestCleanPipInstall:
                 "from pathlib import Path; "
                 "import stata_registry as sr; "
                 "assert 'site-packages' in Path(sr.__file__).resolve().parts; "
-                "assert metadata.version('stata-registry') == '0.4.0'; "
+                "assert metadata.version('stata-registry') == '0.5.0'; "
+                "assert sr.command_role('by') == 'group_prefix'; "
+                "assert sr.variable_effect('clonevar') == 'creates'; "
                 "assert sr.variable_effect('generate') == 'creates'; "
                 "assert sr.is_include('do') is True; "
                 "assert sr.is_include('run') is True; "
@@ -180,10 +182,10 @@ class TestCleanPipInstall:
             )
             assert result.returncode == 0, f"Import failed: {result.stderr}"
 
-    def test_project_version_is_040(self):
-        """The project metadata declares the source-driver release."""
+    def test_project_version_is_050(self):
+        """The project metadata declares the command-role release."""
         pyproject = (_REPO_ROOT / "pyproject.toml").read_text()
-        assert 'version = "0.4.0"' in pyproject
+        assert 'version = "0.5.0"' in pyproject
 
 
 # ---------------------------------------------------------------------------
@@ -205,8 +207,8 @@ class TestVersionTag:
         """README and metadata identify the same remediation release."""
         pyproject = (_REPO_ROOT / "pyproject.toml").read_text()
         readme = (_REPO_ROOT / "README.md").read_text()
-        assert 'version = "0.4.0"' in pyproject
-        assert "@v0.4.0" in readme
+        assert 'version = "0.5.0"' in pyproject
+        assert "@v0.5.0" in readme
 
 
 # ---------------------------------------------------------------------------

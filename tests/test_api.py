@@ -437,3 +437,37 @@ class TestPackageConstraints:
         assert external_imports <= {"yaml"}, (
             f"Unexpected external imports: {external_imports}"
         )
+
+
+@pytest.mark.parametrize(
+    'token,expected',
+    [
+        ('by', 'group_prefix'), ('bysort', 'group_prefix'),
+        ('drop', 'drop_listed'), ('keep', 'keep_listed'), ('mer', 'merge'),
+        ('use', 'replace_data'), ('clear', 'clear_data'),
+        ('preserve', 'preserve_data'), ('restore', 'restore_data'),
+        ('replace', None), ('append', None),
+    ],
+)
+def test_command_role(token, expected):
+    import stata_registry as sr
+    assert sr.command_role(token) == expected
+
+
+def test_command_role_unknown_and_legacy(monkeypatch):
+    import stata_registry as sr
+    data = {'categories': {'examples': {'commands': [
+        {'name': 'alpha', 'command_role': 'preserve_data', 'aliases': ['beta']},
+        {'name': 'legacy'},
+    ]}}}
+    monkeypatch.setattr(sr, '_index', sr._build_index([data]))
+    assert sr.command_role('beta') == 'preserve_data'
+    assert sr.command_role('legacy') is None
+    with pytest.raises(KeyError):
+        sr.command_role('unknown')
+
+
+def test_clonevar_uses_its_full_name():
+    import stata_registry as sr
+    assert sr.variable_effect('clonevar') == 'creates'
+    assert not sr.is_command('cloneva')

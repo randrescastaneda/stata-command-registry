@@ -6,10 +6,15 @@ This project follows [Semantic Versioning](https://semver.org/):
 - **MINOR** — new commands or categories added in a backwards-compatible way.
 - **PATCH** — corrections to existing entries.
 
-Consumers should pin to a minor version, e.g. `stata-registry>=0.4,<0.5`.
+Consumers should pin to a minor version, e.g. `stata-registry>=0.5,<0.6`.
 
 <!-- cg:auto:version-history -->
 ## Version history
+
+### 0.5.0 (unreleased)
+
+- Add optional `command_role` metadata for grouping, retention, removal, matching, and dataset changes. The reader resolves abbreviations before looking up each role.
+- Include `clonevar` as an official command that creates a variable.
 
 ### 0.4.0 — 2026-08-21
 

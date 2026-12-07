@@ -257,7 +257,7 @@ class TestReservedWords:
 # ---------------------------------------------------------------------------
 
 class TestCoverageClaim:
-    """The registry ships 568 official and 100 SSC commands."""
+    """The registry ships 569 official and 100 SSC commands."""
 
     def test_official_count(self):
         doc = yaml.safe_load(
@@ -267,7 +267,7 @@ class TestCoverageClaim:
             len(cat.get("commands", []))
             for cat in doc["categories"].values()
         )
-        assert count == 568, f"Official commands: expected 568, got {count}"
+        assert count == 569, f"Official commands: expected 569, got {count}"
 
     def test_ssc_count(self):
         doc = yaml.safe_load(
