@@ -8,6 +8,7 @@ with this package:
     canonical_command(token)   -> str   # resolves abbreviations, e.g. "g" -> "generate"
     category(command)          -> str   # returns the category key, e.g. "data_management"
     variable_effect(command)   -> str   # e.g. "creates", "modifies", "none"
+    command_role(command)      -> str | None  # optional structural role
     is_include(token)          -> bool  # do, run, include, and any future source drivers
     is_prefix(command)         -> bool  # bysort, quietly, capture, noisily, …
     is_control_flow(command)   -> bool  # foreach, forvalues, if, else, while, …
@@ -17,7 +18,7 @@ from __future__ import annotations
 
 import threading
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, NamedTuple, Optional
 
 import yaml
 
@@ -45,14 +46,17 @@ def _load_yaml_files() -> list[dict]:
     return docs
 
 
-def _build_index(docs: list[dict]) -> tuple[
-    Dict[str, str],   # token (name/abbrev) -> canonical name
-    Dict[str, str],   # canonical name -> category key
-    Dict[str, str],   # canonical name -> variable_effect
-    set[str],         # prefix canonical names
-    set[str],         # control-flow canonical names
-    set[str],         # include-driver canonical names
-]:
+class _Index(NamedTuple):
+    token_to_canonical: Dict[str, str]
+    categories: Dict[str, str]
+    effects: Dict[str, str]
+    prefixes: set[str]
+    control_flow: set[str]
+    include_drivers: set[str]
+    roles: Dict[str, str]
+
+
+def _build_index(docs: list[dict]) -> _Index:
     """Build lookup tables from the parsed YAML documents."""
     token_to_canonical: Dict[str, str] = {}
     name_to_category: Dict[str, str] = {}
@@ -60,6 +64,7 @@ def _build_index(docs: list[dict]) -> tuple[
     prefix_names: set[str] = set()
     control_flow_names: set[str] = set()
     include_driver_names: set[str] = set()
+    roles: Dict[str, str] = {}
 
     def register_token(token: str, canonical: str) -> None:
         """Register a token and reject conflicting registry definitions."""
@@ -87,6 +92,9 @@ def _build_index(docs: list[dict]) -> tuple[
                 if "variable_effect" in cmd:
                     name_to_variable_effect[name] = cmd["variable_effect"]
 
+                if "command_role" in cmd:
+                    roles[name] = cmd["command_role"]
+
                 # abbreviation mapping: abbrev -> name
                 for abbrev in cmd.get("abbreviations") or []:
                     register_token(abbrev, name)
@@ -102,28 +110,20 @@ def _build_index(docs: list[dict]) -> tuple[
                 if cmd.get("include_driver") is True:
                     include_driver_names.add(name)
 
-    return (
+    return _Index(
         token_to_canonical,
         name_to_category,
         name_to_variable_effect,
         prefix_names,
         control_flow_names,
         include_driver_names,
+        roles,
     )
 
 
 # ---------------------------------------------------------------------------
 # Module-level initialisation (lazy, thread-safe)
 # ---------------------------------------------------------------------------
-
-_Index = tuple[
-    Dict[str, str],
-    Dict[str, str],
-    Dict[str, str],
-    set[str],
-    set[str],
-    set[str],
-]
 
 _index: Optional[_Index] = None
 _load_lock = threading.Lock()
@@ -154,8 +154,7 @@ def is_command(token: str) -> bool:
     """Return True if *token* is a known Stata command name or abbreviation."""
     if not isinstance(token, str):
         return False
-    token_to_canonical, *_ = _loaded_index()
-    return token in token_to_canonical
+    return token in _loaded_index().token_to_canonical
 
 
 def canonical_command(token: str) -> str:
@@ -163,11 +162,10 @@ def canonical_command(token: str) -> str:
 
     Raises ``KeyError`` if *token* is not a recognised command or abbreviation.
     """
-    token_to_canonical, *_ = _loaded_index()
     if not isinstance(token, str):
         raise KeyError(f"Unknown Stata command or abbreviation: {token!r}")
     try:
-        return token_to_canonical[token]
+        return _loaded_index().token_to_canonical[token]
     except KeyError:
         raise KeyError(f"Unknown Stata command or abbreviation: {token!r}") from None
 
@@ -179,8 +177,17 @@ def category(command: str) -> str:
     Raises ``KeyError`` if *command* is not recognised.
     """
     canonical = canonical_command(command)
-    _, name_to_category, *_ = _loaded_index()
-    return name_to_category[canonical]
+    return _loaded_index().categories[canonical]
+
+
+def command_role(command: str) -> Optional[str]:
+    """Return an optional structural role, resolving aliases and abbreviations.
+
+    Known commands without a role return None. Unknown tokens raise KeyError,
+    just as for variable_effect. The role describes the command vocabulary;
+    interpreting arguments, qualifiers and options belongs to the caller.
+    """
+    return _loaded_index().roles.get(canonical_command(command))
 
 
 def is_prefix(command: str) -> bool:
@@ -192,9 +199,8 @@ def is_prefix(command: str) -> bool:
     """
     if not isinstance(command, str):
         return False
-    token_to_canonical, _, _, prefix_names, _, _ = _loaded_index()
-    canonical = token_to_canonical.get(command)
-    return canonical in prefix_names
+    index = _loaded_index()
+    return index.token_to_canonical.get(command) in index.prefixes
 
 
 def is_include(token: str) -> bool:
@@ -207,9 +213,8 @@ def is_include(token: str) -> bool:
     """
     if not isinstance(token, str):
         return False
-    token_to_canonical, _, _, _, _, include_driver_names = _loaded_index()
-    canonical = token_to_canonical.get(token)
-    return canonical in include_driver_names
+    index = _loaded_index()
+    return index.token_to_canonical.get(token) in index.include_drivers
 
 
 def variable_effect(command: str) -> str:
@@ -223,9 +228,8 @@ def variable_effect(command: str) -> str:
     Raises ``ValueError`` if the entry has no ``variable_effect`` field.
     """
     canonical = canonical_command(command)
-    _, _, name_to_variable_effect, *_ = _loaded_index()
     try:
-        return name_to_variable_effect[canonical]
+        return _loaded_index().effects[canonical]
     except KeyError:
         raise ValueError(
             f"No variable_effect defined for command {command!r}"
@@ -241,6 +245,5 @@ def is_control_flow(command: str) -> bool:
     """
     if not isinstance(command, str):
         return False
-    token_to_canonical, _, _, _, control_flow_names, _ = _loaded_index()
-    canonical = token_to_canonical.get(command)
-    return canonical in control_flow_names
+    index = _loaded_index()
+    return index.token_to_canonical.get(command) in index.control_flow

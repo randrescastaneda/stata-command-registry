@@ -39,6 +39,7 @@ categories:
     commands:
       - name: bysort
         include_driver: false
+        command_role: group_prefix
         variable_effect: none
         abbreviations: [by, bys, byso, bysor]
       - name: statsby
@@ -224,9 +225,11 @@ categories:
         variable_effect: none
       - name: preserve
         include_driver: false
+        command_role: preserve_data
         variable_effect: none
       - name: restore
         include_driver: false
+        command_role: restore_data
         variable_effect: none
       - name: plugin
         include_driver: false
@@ -264,6 +267,11 @@ categories:
         include_driver: false
         variable_effect: creates
         abbreviations: [g, ge, gen, gene, gener, genera, generat]
+      - name: clonevar
+        include_driver: false
+        variable_effect: creates
+        abbreviations: []
+        url: https://www.stata.com/manuals/dclonevar.pdf
       - name: egen
         include_driver: false
         variable_effect: creates
@@ -274,9 +282,11 @@ categories:
         abbreviations: []
       - name: drop
         include_driver: false
+        command_role: drop_listed
         variable_effect: removes
       - name: keep
         include_driver: false
+        command_role: keep_listed
         variable_effect: removes
       - name: sort
         include_driver: false
@@ -352,6 +362,7 @@ categories:
         abbreviations: [coll, colla, collap, collaps]
       - name: merge
         include_driver: false
+        command_role: merge
         variable_effect: restructures
         abbreviations: [mer, merg]
       - name: append
@@ -455,6 +466,7 @@ categories:
         variable_effect: none
       - name: use
         include_driver: false
+        command_role: replace_data
         variable_effect: none
         abbreviations: []
       - name: sysuse
@@ -504,6 +516,7 @@ categories:
         variable_effect: none
       - name: clear
         include_driver: false
+        command_role: clear_data
         variable_effect: removes
       - name: cls
         include_driver: false

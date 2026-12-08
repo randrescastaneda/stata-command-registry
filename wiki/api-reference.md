@@ -1,6 +1,6 @@
 # API Reference
 
-The `stata_registry` package exposes seven pure-lookup functions. All of them
+The `stata_registry` package exposes eight pure-lookup functions. All of them
 operate over the YAML registries bundled with the package (under
 `stata_registry/data/`) and share a lazily-built, thread-safe in-memory index.
 There is no parsing or regex involved — every lookup is a dictionary/set
@@ -38,6 +38,21 @@ has a valid enum value.
 Raises `KeyError` for an unknown command and `ValueError` for a legacy entry
 without the field.
 
+### `command_role(command)`
+
+Return the optional role recorded for a known command or its abbreviation or alias. A known command with no role returns `None`. An unknown token raises `KeyError`. A role identifies syntax the caller can interpret after inspecting the arguments and options.
+
+| Role | Example | Meaning |
+|---|---|---|
+| `group_prefix` | `by` | Grouping prefix with a variable list |
+| `keep_listed` | `keep` | In the variable-list form, retain the listed variables |
+| `drop_listed` | `drop` | In the variable-list form, remove the listed variables |
+| `merge` | `merge` | Match datasets with optional result indicator |
+| `replace_data` | `use` | Read a dataset into memory |
+| `clear_data` | `clear` | Can clear the current dataset, depending on arguments |
+| `preserve_data` | `preserve` | Save the current dataset for restoration |
+| `restore_data` | `restore` | Manage a preserved dataset, depending on options |
+
 ### `is_prefix(command)`
 
 Return `True` if `command` is a Stata prefix command — i.e. a command that
@@ -70,6 +85,7 @@ unknown tokens and known non-source-driver commands. It does not infer from
 | `canonical_command` | `token` | `str` | yes | A canonical name, abbreviation, or alias. |
 | `category` | `command` | `str` | yes | Canonical name or abbreviation. |
 | `variable_effect` | `command` | `str` | yes | Canonical name or abbreviation. |
+| `command_role` | `command` | `str` | yes | Canonical name, abbreviation, or alias. |
 | `is_prefix` | `command` | `str` | yes | Canonical name or abbreviation. |
 | `is_control_flow` | `command` | `str` | yes | Canonical name or abbreviation. |
 | `is_include` | `token` | `str` | yes | Canonical name, abbreviation, or alias. |
@@ -87,6 +103,7 @@ keyword. No optional flags are accepted — the API is intentionally minimal.
 | `canonical_command` | `str` | the canonical command name | raises `KeyError` |
 | `category` | `str` | the category key (e.g. `"statistics"`) | raises `KeyError` |
 | `variable_effect` | `str` | the primary effect enum value | raises `KeyError` or `ValueError` |
+| `command_role` | `str` or `None` | the recorded structural role, if any | raises `KeyError` |
 | `is_prefix` | `bool` | `True` / `False` | `False` |
 | `is_control_flow` | `bool` | `True` / `False` | `False` |
 | `is_include` | `bool` | `True` / `False` | `False` |

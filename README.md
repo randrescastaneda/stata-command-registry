@@ -64,6 +64,7 @@ categories:
 | `abbreviations` | | All accepted abbreviation forms (listed explicitly) |
 | `variable_effect` | | Primary effect: `creates`, `modifies`, `renames`, `removes`, `labels`, `restructures`, or `none`; optional for legacy documents, required for shipped entries |
 | `include_driver` | | Whether the command executes commands stored in another Stata source file; optional for legacy documents, required for shipped entries |
+| `command_role` | | Optional command-specific role for interpreting arguments, grouping prefixes and dataset changes |
 | `aliases` | | Alternative full names treated identically to `name` |
 | `scope` | | Per-command TextMate scope override (inherits from category if absent) |
 | `since` | | Stata version that introduced the command |
@@ -121,8 +122,8 @@ does not require Stata, execute Stata, or parse Stata source code.
 
 ```bash
 pip install stata-registry          # once published to PyPI
-# or directly from this repo:
-pip install git+https://github.com/randrescastaneda/stata-command-registry.git@v0.4.0
+# or from the version tag once published:
+pip install git+https://github.com/randrescastaneda/stata-command-registry.git@v0.5.0
 ```
 
 ### API
@@ -155,6 +156,10 @@ sr.is_include("run")                # True
 sr.is_include("include")            # True
 sr.is_include("notacommand")        # False; unknown tokens never raise
 
+sr.command_role("by")               # "group_prefix"
+sr.command_role("keep")             # "keep_listed"
+sr.command_role("generate")         # None
+
 sr.variable_effect("generate")      # "creates"
 sr.variable_effect("replace")       # "modifies"
 sr.variable_effect("drop")          # "removes"
@@ -176,7 +181,7 @@ This project follows [Semantic Versioning](https://semver.org/):
 - **MINOR** version for new commands or categories added in a backwards-compatible way.
 - **PATCH** version for corrections to existing entries.
 
-Consumers should pin to a minor version, e.g. `stata-registry>=0.4,<0.5`.
+Consumers should pin to a minor version, e.g. `stata-registry>=0.5,<0.6`.
 
 ---
 
