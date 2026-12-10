@@ -99,6 +99,7 @@
                     "display_format",
                     "label_names", "local_macro", "user_written_unmodeled",
                     "append_data", "save_data",
+                    "invalidate_saved_paths",
                     "merge", "preserve_data", "replace_data", "restore_data"
                   ],
                   "description": "Optional structural role of the command. The statement's arguments and options determine its actual effect."

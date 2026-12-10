@@ -546,6 +546,7 @@ categories:
         variable_effect: none
       - name: cd
         include_driver: false
+        command_role: invalidate_saved_paths
         variable_effect: none
       - name: pwd
         include_driver: false
@@ -570,9 +571,11 @@ categories:
         variable_effect: none
       - name: copy
         include_driver: false
+        command_role: invalidate_saved_paths
         variable_effect: none
       - name: erase
         include_driver: false
+        command_role: invalidate_saved_paths
         variable_effect: none
       - name: type
         include_driver: false

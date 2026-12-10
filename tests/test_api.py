@@ -488,3 +488,8 @@ def test_display_format_preserves_values():
 def test_macro_and_label_utilities(token, role):
     import stata_registry as sr
     assert sr.command_role(token) == role
+
+
+def test_directory_changes_invalidate_relative_file_links():
+    import stata_registry as sr
+    assert sr.command_role('cd') == 'invalidate_saved_paths'
