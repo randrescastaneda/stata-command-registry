@@ -460,6 +460,7 @@ categories:
         abbreviations: [note]
       - name: format
         include_driver: false
+        command_role: display_format
         variable_effect: modifies
         abbreviations: [form, forma]
       - name: char
