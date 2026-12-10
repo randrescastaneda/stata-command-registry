@@ -473,3 +473,9 @@ def test_clonevar_uses_its_full_name():
     import stata_registry as sr
     assert sr.variable_effect('clonevar') == 'creates'
     assert not sr.is_command('cloneva')
+
+
+def test_display_format_preserves_values():
+    import stata_registry as sr
+    assert sr.command_role('form') == 'display_format'
+    assert sr.variable_effect('format') == 'none'

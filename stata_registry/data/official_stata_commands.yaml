@@ -461,7 +461,7 @@ categories:
       - name: format
         include_driver: false
         command_role: display_format
-        variable_effect: modifies
+        variable_effect: none
         abbreviations: [form, forma]
       - name: char
         include_driver: false
