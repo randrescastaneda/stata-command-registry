@@ -149,6 +149,7 @@ categories:
         variable_effect: none
       - name: assert
         include_driver: false
+        command_role: read_expression
         variable_effect: none
         abbreviations: [as, ass, asse, asser]
       - name: error
@@ -223,6 +224,11 @@ categories:
       - name: post
         include_driver: false
         variable_effect: none
+      - name: local
+        include_driver: false
+        command_role: local_macro
+        variable_effect: none
+        abbreviations: [loc, loca]
       - name: preserve
         include_driver: false
         command_role: preserve_data
@@ -296,6 +302,7 @@ categories:
         variable_effect: restructures
       - name: order
         include_driver: false
+        command_role: read_varlist
         variable_effect: restructures
       - name: rename
         include_driver: false
@@ -367,6 +374,7 @@ categories:
         abbreviations: [mer, merg]
       - name: append
         include_driver: false
+        command_role: append_data
         variable_effect: restructures
       - name: joinby
         include_driver: false
@@ -377,6 +385,7 @@ categories:
         abbreviations: [di]
       - name: summarize
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
         abbreviations: [su, sum, summ, summa, summar, summari, summariz]
       - name: describe
@@ -385,6 +394,7 @@ categories:
         abbreviations: [d, de, des, desc, descr, descri, describ]
       - name: list
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
         abbreviations: [l, li]
       - name: codebook
@@ -398,15 +408,19 @@ categories:
         variable_effect: none
       - name: count
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
       - name: duplicates
         include_driver: false
+        command_role: duplicates_subcommand
         variable_effect: none
       - name: isid
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
       - name: levelsof
         include_driver: false
+        command_role: read_levels
         variable_effect: none
       - name: browse
         include_driver: false
@@ -422,10 +436,12 @@ categories:
         variable_effect: none
       - name: tabulate
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
         abbreviations: [ta, tab, tabu, tabul, tabula, tabulat]
       - name: tab1
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
       - name: tab2
         include_driver: false
@@ -439,17 +455,23 @@ categories:
       - name: tabstat
         include_driver: false
         variable_effect: none
+      - name: numlabel
+        include_driver: false
+        command_role: label_names
+        variable_effect: labels
       - name: label
         include_driver: false
         variable_effect: labels
         abbreviations: [la, lab, labe]
       - name: notes
         include_driver: false
+        command_role: note_target
         variable_effect: none
         abbreviations: [note]
       - name: format
         include_driver: false
-        variable_effect: modifies
+        command_role: display_format
+        variable_effect: none
         abbreviations: [form, forma]
       - name: char
         include_driver: false
@@ -459,6 +481,7 @@ categories:
         variable_effect: none
       - name: save
         include_driver: false
+        command_role: save_data
         variable_effect: none
         abbreviations: [sa, sav]
       - name: saveold
@@ -523,6 +546,8 @@ categories:
         variable_effect: none
       - name: cd
         include_driver: false
+        aliases: [chdir]
+        command_role: invalidate_saved_paths
         variable_effect: none
       - name: pwd
         include_driver: false
@@ -547,9 +572,11 @@ categories:
         variable_effect: none
       - name: copy
         include_driver: false
+        command_role: invalidate_saved_paths
         variable_effect: none
       - name: erase
         include_driver: false
+        command_role: invalidate_saved_paths
         variable_effect: none
       - name: type
         include_driver: false

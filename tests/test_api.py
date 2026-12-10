@@ -446,7 +446,9 @@ class TestPackageConstraints:
         ('drop', 'drop_listed'), ('keep', 'keep_listed'), ('mer', 'merge'),
         ('use', 'replace_data'), ('clear', 'clear_data'),
         ('preserve', 'preserve_data'), ('restore', 'restore_data'),
-        ('replace', None), ('append', None),
+        ('replace', None), ('append', 'append_data'), ('sav', 'save_data'),
+        ('ta', 'read_varlist'), ('assert', 'read_expression'), ('count', 'read_varlist'),
+        ('levelsof', 'read_levels'), ('duplicates', 'duplicates_subcommand'), ('note', 'note_target'),
     ],
 )
 def test_command_role(token, expected):
@@ -471,3 +473,23 @@ def test_clonevar_uses_its_full_name():
     import stata_registry as sr
     assert sr.variable_effect('clonevar') == 'creates'
     assert not sr.is_command('cloneva')
+
+
+def test_display_format_preserves_values():
+    import stata_registry as sr
+    assert sr.command_role('form') == 'display_format'
+    assert sr.variable_effect('format') == 'none'
+
+
+@pytest.mark.parametrize("token,role", [
+    ("loc", "local_macro"), ("local", "local_macro"), ("numlabel", "label_names"),
+    ("labmask", "user_written_unmodeled"), ("renvars", "user_written_unmodeled"),
+])
+def test_macro_and_label_utilities(token, role):
+    import stata_registry as sr
+    assert sr.command_role(token) == role
+
+
+def test_directory_changes_invalidate_relative_file_links():
+    import stata_registry as sr
+    assert sr.command_role('cd') == sr.command_role('chdir') == 'invalidate_saved_paths'
