@@ -546,6 +546,7 @@ categories:
         variable_effect: none
       - name: cd
         include_driver: false
+        aliases: [chdir]
         command_role: invalidate_saved_paths
         variable_effect: none
       - name: pwd

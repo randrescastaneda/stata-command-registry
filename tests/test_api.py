@@ -492,4 +492,4 @@ def test_macro_and_label_utilities(token, role):
 
 def test_directory_changes_invalidate_relative_file_links():
     import stata_registry as sr
-    assert sr.command_role('cd') == 'invalidate_saved_paths'
+    assert sr.command_role('cd') == sr.command_role('chdir') == 'invalidate_saved_paths'
