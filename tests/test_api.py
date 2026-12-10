@@ -479,3 +479,12 @@ def test_display_format_preserves_values():
     import stata_registry as sr
     assert sr.command_role('form') == 'display_format'
     assert sr.variable_effect('format') == 'none'
+
+
+@pytest.mark.parametrize("token,role", [
+    ("loc", "local_macro"), ("local", "local_macro"), ("numlabel", "label_names"),
+    ("labmask", "user_written_unmodeled"), ("renvars", "user_written_unmodeled"),
+])
+def test_macro_and_label_utilities(token, role):
+    import stata_registry as sr
+    assert sr.command_role(token) == role

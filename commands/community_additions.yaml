@@ -1,0 +1,16 @@
+metadata:
+  version: "1.0"
+  source: Stata community packages
+categories:
+  community_utilities:
+    description: Variable and label utilities
+    scope: keyword.command.community.stata
+    commands:
+      - name: labmask
+        include_driver: false
+        command_role: user_written_unmodeled
+        variable_effect: labels
+      - name: renvars
+        include_driver: false
+        command_role: user_written_unmodeled
+        variable_effect: renames

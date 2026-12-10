@@ -224,6 +224,11 @@ categories:
       - name: post
         include_driver: false
         variable_effect: none
+      - name: local
+        include_driver: false
+        command_role: local_macro
+        variable_effect: none
+        abbreviations: [loc, loca]
       - name: preserve
         include_driver: false
         command_role: preserve_data
@@ -449,6 +454,10 @@ categories:
       - name: tabstat
         include_driver: false
         variable_effect: none
+      - name: numlabel
+        include_driver: false
+        command_role: label_names
+        variable_effect: labels
       - name: label
         include_driver: false
         variable_effect: labels
