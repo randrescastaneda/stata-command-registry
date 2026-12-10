@@ -11,6 +11,11 @@ Consumers should pin to a minor version, e.g. `stata-registry>=0.5,<0.6`.
 <!-- cg:auto:version-history -->
 ## Version history
 
+### 0.6.0 (unreleased)
+
+- Describe read-only commands, display formats, local macros, label utilities and file operations. Shell commands can change remembered file paths.
+- Expose the installed command roles through `available_command_roles()` so consumers can check for the roles they require.
+
 ### 0.5.0 (unreleased)
 
 - Add optional `command_role` metadata for grouping, retention, removal, matching, and dataset changes. The reader resolves abbreviations before looking up each role.

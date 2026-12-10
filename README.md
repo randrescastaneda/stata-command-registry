@@ -123,7 +123,7 @@ does not require Stata, execute Stata, or parse Stata source code.
 ```bash
 pip install stata-registry          # once published to PyPI
 # or from the version tag once published:
-pip install git+https://github.com/randrescastaneda/stata-command-registry.git@v0.5.0
+pip install git+https://github.com/randrescastaneda/stata-command-registry.git@v0.6.0
 ```
 
 ### API
@@ -181,7 +181,7 @@ This project follows [Semantic Versioning](https://semver.org/):
 - **MINOR** version for new commands or categories added in a backwards-compatible way.
 - **PATCH** version for corrections to existing entries.
 
-Consumers should pin to a minor version, e.g. `stata-registry>=0.5,<0.6`.
+Consumers should pin to a minor version, e.g. `stata-registry>=0.6,<0.7`.
 
 ---
 

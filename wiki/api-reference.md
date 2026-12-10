@@ -38,6 +38,10 @@ has a valid enum value.
 Raises `KeyError` for an unknown command and `ValueError` for a legacy entry
 without the field.
 
+### `available_command_roles()`
+
+Returns the set of structural roles present in the installed dictionary. A consumer can check that its required roles are present before tracing.
+
 ### `command_role(command)`
 
 Return the optional role recorded for a known command or its abbreviation or alias. A known command with no role returns `None`. An unknown token raises `KeyError`. A role identifies syntax the caller can interpret after inspecting the arguments and options.
