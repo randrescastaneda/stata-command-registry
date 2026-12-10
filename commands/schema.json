@@ -95,6 +95,7 @@
                   "type": "string",
                   "enum": [
                     "clear_data", "drop_listed", "group_prefix", "keep_listed",
+                    "duplicates_subcommand", "note_target", "read_expression", "read_levels", "read_varlist",
                     "merge", "preserve_data", "replace_data", "restore_data"
                   ],
                   "description": "Optional structural role of the command. The statement's arguments and options determine its actual effect."

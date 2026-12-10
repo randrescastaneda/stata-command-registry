@@ -149,6 +149,7 @@ categories:
         variable_effect: none
       - name: assert
         include_driver: false
+        command_role: read_expression
         variable_effect: none
         abbreviations: [as, ass, asse, asser]
       - name: error
@@ -296,6 +297,7 @@ categories:
         variable_effect: restructures
       - name: order
         include_driver: false
+        command_role: read_varlist
         variable_effect: restructures
       - name: rename
         include_driver: false
@@ -377,6 +379,7 @@ categories:
         abbreviations: [di]
       - name: summarize
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
         abbreviations: [su, sum, summ, summa, summar, summari, summariz]
       - name: describe
@@ -385,6 +388,7 @@ categories:
         abbreviations: [d, de, des, desc, descr, descri, describ]
       - name: list
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
         abbreviations: [l, li]
       - name: codebook
@@ -398,15 +402,19 @@ categories:
         variable_effect: none
       - name: count
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
       - name: duplicates
         include_driver: false
+        command_role: duplicates_subcommand
         variable_effect: none
       - name: isid
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
       - name: levelsof
         include_driver: false
+        command_role: read_levels
         variable_effect: none
       - name: browse
         include_driver: false
@@ -422,10 +430,12 @@ categories:
         variable_effect: none
       - name: tabulate
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
         abbreviations: [ta, tab, tabu, tabul, tabula, tabulat]
       - name: tab1
         include_driver: false
+        command_role: read_varlist
         variable_effect: none
       - name: tab2
         include_driver: false
@@ -445,6 +455,7 @@ categories:
         abbreviations: [la, lab, labe]
       - name: notes
         include_driver: false
+        command_role: note_target
         variable_effect: none
         abbreviations: [note]
       - name: format

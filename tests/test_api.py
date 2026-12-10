@@ -447,6 +447,8 @@ class TestPackageConstraints:
         ('use', 'replace_data'), ('clear', 'clear_data'),
         ('preserve', 'preserve_data'), ('restore', 'restore_data'),
         ('replace', None), ('append', None),
+        ('ta', 'read_varlist'), ('assert', 'read_expression'), ('count', 'read_varlist'),
+        ('levelsof', 'read_levels'), ('duplicates', 'duplicates_subcommand'), ('note', 'note_target'),
     ],
 )
 def test_command_role(token, expected):
