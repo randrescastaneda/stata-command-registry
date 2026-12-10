@@ -446,7 +446,7 @@ class TestPackageConstraints:
         ('drop', 'drop_listed'), ('keep', 'keep_listed'), ('mer', 'merge'),
         ('use', 'replace_data'), ('clear', 'clear_data'),
         ('preserve', 'preserve_data'), ('restore', 'restore_data'),
-        ('replace', None), ('append', None),
+        ('replace', None), ('append', 'append_data'), ('sav', 'save_data'),
         ('ta', 'read_varlist'), ('assert', 'read_expression'), ('count', 'read_varlist'),
         ('levelsof', 'read_levels'), ('duplicates', 'duplicates_subcommand'), ('note', 'note_target'),
     ],

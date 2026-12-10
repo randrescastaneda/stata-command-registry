@@ -374,6 +374,7 @@ categories:
         abbreviations: [mer, merg]
       - name: append
         include_driver: false
+        command_role: append_data
         variable_effect: restructures
       - name: joinby
         include_driver: false
@@ -480,6 +481,7 @@ categories:
         variable_effect: none
       - name: save
         include_driver: false
+        command_role: save_data
         variable_effect: none
         abbreviations: [sa, sav]
       - name: saveold

@@ -98,6 +98,7 @@
                     "duplicates_subcommand", "note_target", "read_expression", "read_levels", "read_varlist",
                     "display_format",
                     "label_names", "local_macro", "user_written_unmodeled",
+                    "append_data", "save_data",
                     "merge", "preserve_data", "replace_data", "restore_data"
                   ],
                   "description": "Optional structural role of the command. The statement's arguments and options determine its actual effect."
