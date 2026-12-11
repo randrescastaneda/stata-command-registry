@@ -302,7 +302,7 @@ categories:
         variable_effect: restructures
       - name: order
         include_driver: false
-        command_role: read_varlist
+        command_role: order_columns
         variable_effect: restructures
       - name: rename
         include_driver: false
@@ -385,7 +385,7 @@ categories:
         abbreviations: [di]
       - name: summarize
         include_driver: false
-        command_role: read_varlist
+        command_role: read_summary
         variable_effect: none
         abbreviations: [su, sum, summ, summa, summar, summari, summariz]
       - name: describe
@@ -436,12 +436,12 @@ categories:
         variable_effect: none
       - name: tabulate
         include_driver: false
-        command_role: read_varlist
+        command_role: read_table
         variable_effect: none
         abbreviations: [ta, tab, tabu, tabul, tabula, tabulat]
       - name: tab1
         include_driver: false
-        command_role: read_varlist
+        command_role: read_table
         variable_effect: none
       - name: tab2
         include_driver: false
@@ -570,6 +570,11 @@ categories:
       - name: rmdir
         include_driver: false
         variable_effect: none
+      - name: shell
+        include_driver: false
+        command_role: invalidate_saved_paths
+        variable_effect: none
+        aliases: ["!"]
       - name: copy
         include_driver: false
         command_role: invalidate_saved_paths

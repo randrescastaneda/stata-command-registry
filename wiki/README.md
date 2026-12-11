@@ -41,7 +41,7 @@ pip install stata-registry
 ### Install from the version tag once published
 
 ```bash
-pip install git+https://github.com/randrescastaneda/stata-command-registry.git@v0.5.0
+pip install git+https://github.com/randrescastaneda/stata-command-registry.git@v0.6.0
 ```
 
 **Requirements:** Python >= 3.9. The only runtime dependency is
@@ -62,7 +62,7 @@ The source-to-package data pipeline is `python scripts/generate_registry_data.py
 use `python scripts/generate_registry_data.py --check` to verify that the
 generated YAML and bundled package data are synchronized.
 
-Install the generated `0.5.0` wheel from outside the repository root and verify
+Install the generated `0.6.0` wheel from outside the repository root and verify
 its package metadata, bundled YAML data, and public lookup API before publishing.
 <!-- cg:auto:end -->
 

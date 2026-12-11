@@ -180,6 +180,11 @@ def category(command: str) -> str:
     return _loaded_index().categories[canonical]
 
 
+def available_command_roles() -> frozenset[str]:
+    """Return the structural roles provided by the installed dictionary."""
+    return frozenset(_loaded_index().roles.values())
+
+
 def command_role(command: str) -> Optional[str]:
     """Return an optional structural role, resolving aliases and abbreviations.
 

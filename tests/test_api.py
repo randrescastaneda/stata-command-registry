@@ -447,7 +447,7 @@ class TestPackageConstraints:
         ('use', 'replace_data'), ('clear', 'clear_data'),
         ('preserve', 'preserve_data'), ('restore', 'restore_data'),
         ('replace', None), ('append', 'append_data'), ('sav', 'save_data'),
-        ('ta', 'read_varlist'), ('assert', 'read_expression'), ('count', 'read_varlist'),
+        ('ta', 'read_table'), ('assert', 'read_expression'), ('count', 'read_varlist'),
         ('levelsof', 'read_levels'), ('duplicates', 'duplicates_subcommand'), ('note', 'note_target'),
     ],
 )
@@ -493,3 +493,9 @@ def test_macro_and_label_utilities(token, role):
 def test_directory_changes_invalidate_relative_file_links():
     import stata_registry as sr
     assert sr.command_role('cd') == sr.command_role('chdir') == 'invalidate_saved_paths'
+
+
+def test_tracer_roles_and_shell_alias():
+    import stata_registry as sr
+    assert {"read_table", "read_summary", "order_columns", "display_format"} <= sr.available_command_roles()
+    assert sr.command_role("shell") == sr.command_role("!") == "invalidate_saved_paths"
