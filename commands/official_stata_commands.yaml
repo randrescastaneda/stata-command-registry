@@ -296,6 +296,7 @@ categories:
         variable_effect: removes
       - name: sort
         include_driver: false
+        command_role: sort_rows
         variable_effect: restructures
       - name: gsort
         include_driver: false

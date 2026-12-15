@@ -483,7 +483,7 @@ def test_display_format_preserves_values():
 
 @pytest.mark.parametrize("token,role", [
     ("loc", "local_macro"), ("local", "local_macro"), ("numlabel", "label_names"),
-    ("labmask", "user_written_unmodeled"), ("renvars", "user_written_unmodeled"),
+    ("labmask", "user_written_unmodeled"), ("renvars", "paired_rename"),
 ])
 def test_macro_and_label_utilities(token, role):
     import stata_registry as sr
@@ -499,3 +499,13 @@ def test_tracer_roles_and_shell_alias():
     import stata_registry as sr
     assert {"read_table", "read_summary", "order_columns", "display_format"} <= sr.available_command_roles()
     assert sr.command_role("shell") == sr.command_role("!") == "invalidate_saved_paths"
+
+
+def test_row_order_and_literal_renaming_have_distinct_grammar():
+    import stata_registry as sr
+    assert sr.command_role("sort") == "sort_rows"
+    assert sr.variable_effect("sort") == "restructures"
+    assert sr.command_role("gsort") != "sort_rows"
+    assert sr.command_role("renvars") == "paired_rename"
+    assert sr.variable_effect("renvars") == "renames"
+    assert sr.command_role("rename") != "paired_rename"

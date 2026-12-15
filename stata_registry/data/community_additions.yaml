@@ -12,5 +12,5 @@ categories:
         variable_effect: labels
       - name: renvars
         include_driver: false
-        command_role: user_written_unmodeled
+        command_role: paired_rename
         variable_effect: renames
