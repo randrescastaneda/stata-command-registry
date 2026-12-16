@@ -2,6 +2,16 @@ metadata:
   version: "1.0"
   source: Stata community packages
 categories:
+  community_statistics:
+    description: Statistical estimation
+    scope: keyword.command.community.stata
+    commands:
+      - name: sepov
+        include_driver: false
+        variable_effect: none
+        command_role: read_threshold_statistic
+        description: "Estimates poverty indices and standard errors using a poverty line."
+        url: https://www.worldbank.org/content/dam/Worldbank/document/HDN/Health/HealthEquityCh19.pdf#page=8
   community_utilities:
     description: Variable and label utilities
     scope: keyword.command.community.stata

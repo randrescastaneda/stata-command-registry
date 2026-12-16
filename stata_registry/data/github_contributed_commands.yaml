@@ -1,10 +1,16 @@
 metadata:
   version: "19.0"
-  last_updated: "2026-02-12"
+  last_updated: "2026-12-16"
   source: "github"
 
 categories:
   github_commands:
     description: "GitHub community-contributed packages"
     icon: "🐙"
-    commands: []
+    commands:
+      - name: datalib
+        include_driver: false
+        variable_effect: restructures
+        command_role: collection_loader
+        description: "Loads data from a collection. Information requests may leave the dataset unchanged."
+        url: https://github.com/worldbank/datalib

@@ -4,7 +4,7 @@
 
 metadata:
   version: "19.0"
-  last_updated: "2026-02-24"
+  last_updated: "2026-12-16"
   source: stata.com/help
 
 categories:
@@ -337,6 +337,13 @@ categories:
       - name: fillin
         include_driver: false
         variable_effect: creates
+      - name: impute
+        include_driver: false
+        variable_effect: creates
+        command_role: imputation_output
+        status: deprecated
+        description: "Legacy single imputation creates a new variable via generate()."
+        url: https://www.stata.com/help.cgi?impute
       - name: ipolate
         include_driver: false
         variable_effect: creates
@@ -862,7 +869,9 @@ categories:
         variable_effect: none
       - name: xtile
         include_driver: false
-        variable_effect: none
+        variable_effect: creates
+        command_role: quantile_output
+        url: https://www.stata.com/manuals/dpctile.pdf
       - name: total
         include_driver: false
         variable_effect: none

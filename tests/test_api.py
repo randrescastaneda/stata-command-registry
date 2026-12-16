@@ -509,3 +509,27 @@ def test_row_order_and_literal_renaming_have_distinct_grammar():
     assert sr.command_role("renvars") == "paired_rename"
     assert sr.variable_effect("renvars") == "renames"
     assert sr.command_role("rename") != "paired_rename"
+
+
+@pytest.mark.parametrize("name,effect,role", [
+    ("impute", "creates", "imputation_output"),
+    ("xtile", "creates", "quantile_output"),
+    ("datalib", "restructures", "collection_loader"),
+    ("sepov", "none", "read_threshold_statistic"),
+    ("ineqdeco", "none", "read_grouped_statistic"),
+])
+def test_output_and_statistic_roles(name, effect, role):
+    import stata_registry as sr
+    assert sr.canonical_command(name) == name
+    assert sr.variable_effect(name) == effect
+    assert sr.command_role(name) == role
+    assert role in sr.available_command_roles()
+    assert not sr.is_include(name)
+    assert not sr.is_prefix(name)
+
+
+def test_legacy_imputation_does_not_change_other_commands():
+    import stata_registry as sr
+    assert sr.command_role("mi") != sr.command_role("impute")
+    assert not sr.is_command("imput")
+    assert sr.command_role("use") != sr.command_role("datalib")
