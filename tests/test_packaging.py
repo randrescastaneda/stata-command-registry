@@ -168,7 +168,10 @@ class TestCleanPipInstall:
                 "from pathlib import Path; "
                 "import stata_registry as sr; "
                 "assert 'site-packages' in Path(sr.__file__).resolve().parts; "
-                "assert metadata.version('stata-registry') == '0.6.0'; "
+                "assert metadata.version('stata-registry') == '0.7.0'; "
+                "assert sr.command_role('impute') == 'imputation_output'; "
+                "assert sr.command_role('datalib') == 'collection_loader'; "
+                "assert sr.command_role('sepov') == 'read_threshold_statistic'; "
                 "assert sr.command_role('by') == 'group_prefix'; "
                 "assert sr.variable_effect('clonevar') == 'creates'; "
                 "assert sr.variable_effect('generate') == 'creates'; "
@@ -182,10 +185,10 @@ class TestCleanPipInstall:
             )
             assert result.returncode == 0, f"Import failed: {result.stderr}"
 
-    def test_project_version_is_060(self):
+    def test_project_version_is_070(self):
         """The project metadata declares the command-role release."""
         pyproject = (_REPO_ROOT / "pyproject.toml").read_text()
-        assert 'version = "0.6.0"' in pyproject
+        assert 'version = "0.7.0"' in pyproject
 
 
 # ---------------------------------------------------------------------------
@@ -204,10 +207,11 @@ class TestVersionTag:
         )
 
     def test_release_reference_matches_version(self):
-        """README and metadata identify the same remediation release."""
+        """Document the proposed version separately from the last published tag."""
         pyproject = (_REPO_ROOT / "pyproject.toml").read_text()
         readme = (_REPO_ROOT / "README.md").read_text()
-        assert 'version = "0.6.0"' in pyproject
+        assert 'version = "0.7.0"' in pyproject
+        assert "0.7.0 (unreleased)" in readme
         assert "@v0.6.0" in readme
 
 

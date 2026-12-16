@@ -89,6 +89,14 @@ does not require Stata, execute Stata, or parse Stata source code.
 
 ---
 
+## Compatibility with 0.7.0 (unreleased)
+
+Use the 0.6.0 tag with do2screen-py 1.1.0. That parser does not understand
+the new roles. It can omit a second output, interpret weight syntax as a
+variable, or accept a rename without an explicit pair separator. Upgrade
+the parser before using these roles for tracing. Other readers can continue
+to use the command names and primary effects without interpreting arguments.
+
 ## Interpreting command roles
 
 A role describes which arguments to inspect. The role alone cannot establish
