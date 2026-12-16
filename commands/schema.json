@@ -98,7 +98,9 @@
                     "duplicates_subcommand", "note_target", "read_expression", "read_levels", "read_varlist",
                     "display_format", "order_columns", "read_summary", "read_table",
                     "label_names", "local_macro", "user_written_unmodeled",
-                    "append_data", "save_data",
+                    "append_data", "save_data", "paired_rename", "sort_rows",
+                    "imputation_output", "quantile_output", "collection_loader",
+                    "read_grouped_statistic", "read_threshold_statistic",
                     "invalidate_saved_paths",
                     "merge", "preserve_data", "replace_data", "restore_data"
                   ],

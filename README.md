@@ -16,6 +16,7 @@ commands/                        # Human-editable YAML registries
   official_stata_commands.yaml
   ssc_contributed_commands.yaml
   github_contributed_commands.yaml
+  community_additions.yaml
   schema.json                    # JSON Schema for the YAML format
 scripts/                         # Source-driver evidence and data generator
 
@@ -87,6 +88,33 @@ execute commands stored in another file. The registry records this metadata and
 does not require Stata, execute Stata, or parse Stata source code.
 
 ---
+
+## Compatibility with 0.7.0 (unreleased)
+
+Use the 0.6.0 tag with do2screen-py 1.1.0. That parser does not understand
+the new roles. It can omit a second output, interpret weight syntax as a
+variable, or accept a rename without an explicit pair separator. Upgrade
+the parser before using these roles for tracing. Other readers can continue
+to use the command names and primary effects without interpreting arguments.
+
+## Interpreting command roles
+
+A role describes which arguments to inspect. The role alone cannot establish
+that an instruction succeeded or which data a program loaded.
+
+- Legacy [impute](https://www.stata.com/help.cgi?impute) names an output in
+  `generate()` and may request a second output in `varp()`. Its role applies
+  only to the standalone command.
+- [xtile](https://www.stata.com/manuals/dpctile.pdf) creates a variable on
+  the left of an assignment. Weights and cutpoints can also supply inputs.
+- [datalib](https://github.com/worldbank/datalib) can load a collection or
+  request information. A collection name alone does not identify a file.
+- [sepov](https://www.worldbank.org/content/dam/Worldbank/document/HDN/Health/HealthEquityCh19.pdf#page=8)
+  and [ineqdeco](https://ideas.repec.org/c/boc/bocode/s366002.html) estimate
+  statistics. A weight, a threshold variable or a grouping variable can be
+  an input to an estimate.
+- `sort` orders rows. `renvars` supports explicit old and new name pairs
+  as well as other forms that require separate interpretation.
 
 ## Contributing a command
 

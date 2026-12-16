@@ -3,7 +3,7 @@
 
 metadata:
   version: "1.0"
-  last_updated: "2026-02-24"
+  last_updated: "2026-12-16"
   source: ssc.stata.com
 
 categories:
@@ -265,6 +265,8 @@ categories:
         variable_effect: none
       - name: ineqdeco
         include_driver: false
+        command_role: read_grouped_statistic
+        url: https://ideas.repec.org/c/boc/bocode/s366002.html
         variable_effect: none
       - name: dpplot
         include_driver: false
