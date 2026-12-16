@@ -544,6 +544,7 @@ categories:
         variable_effect: none
       - name: set
         include_driver: false
+        command_role: session_setting
         variable_effect: none
       - name: clear
         include_driver: false

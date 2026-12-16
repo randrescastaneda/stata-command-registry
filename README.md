@@ -99,6 +99,8 @@ to use the command names and primary effects without interpreting arguments.
 
 ## Interpreting command roles
 
+The `session_setting` role identifies `set`. Its arguments may change how later instructions interpret variable names. The command itself still has the primary effect `none`.
+
 A role describes which arguments to inspect. The role alone cannot establish
 that an instruction succeeded or which data a program loaded.
 

@@ -533,3 +533,11 @@ def test_legacy_imputation_does_not_change_other_commands():
     assert sr.command_role("mi") != sr.command_role("impute")
     assert not sr.is_command("imput")
     assert sr.command_role("use") != sr.command_role("datalib")
+
+
+def test_session_settings_are_identified_without_changing_columns():
+    import stata_registry as sr
+
+    assert sr.command_role("set") == "session_setting"
+    assert sr.variable_effect("set") == "none"
+    assert "session_setting" in sr.available_command_roles()
